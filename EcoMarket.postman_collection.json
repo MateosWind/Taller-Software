@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "EcoMarket API",
+    "description": "Colección de endpoints de la API REST de EcoMarket (Spring Boot). Base local: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base}}/productos", "host": ["{{base}}"], "path": ["productos"] }
+          }
+        },
+        {
+          "name": "Detalle de producto",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base}}/productos/1", "host": ["{{base}}"], "path": ["productos", "1"] }
+          }
+        },
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jabón artesanal de avena\",\n  \"descripcion\": \"Jabón natural sin químicos, ideal para piel sensible.\",\n  \"categoria\": \"Higiene\",\n  \"precio\": 2100.00,\n  \"stock\": 50,\n  \"imagenUrl\": \"https://example.com/jabon.jpg\"\n}"
+            },
+            "url": { "raw": "{{base}}/productos", "host": ["{{base}}"], "path": ["productos"] }
+          }
+        },
+        {
+          "name": "Modificar producto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jabón artesanal de avena y miel\",\n  \"descripcion\": \"Versión mejorada con miel.\",\n  \"categoria\": \"Higiene\",\n  \"precio\": 2300.00,\n  \"stock\": 40,\n  \"imagenUrl\": \"https://example.com/jabon.jpg\",\n  \"activo\": true\n}"
+            },
+            "url": { "raw": "{{base}}/productos/1", "host": ["{{base}}"], "path": ["productos", "1"] }
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base}}/productos/1", "host": ["{{base}}"], "path": ["productos", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carrito",
+      "item": [
+        {
+          "name": "Ver carrito",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base}}/carrito", "host": ["{{base}}"], "path": ["carrito"] }
+          }
+        },
+        {
+          "name": "Agregar item al carrito",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": 2,\n  \"cantidad\": 1\n}"
+            },
+            "url": { "raw": "{{base}}/carrito/items", "host": ["{{base}}"], "path": ["carrito", "items"] }
+          }
+        },
+        {
+          "name": "Cambiar cantidad de un item",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidad\": 3\n}"
+            },
+            "url": { "raw": "{{base}}/carrito/items/1", "host": ["{{base}}"], "path": ["carrito", "items", "1"] }
+          }
+        },
+        {
+          "name": "Quitar item del carrito",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base}}/carrito/items/1", "host": ["{{base}}"], "path": ["carrito", "items", "1"] }
+          }
+        },
+        {
+          "name": "Vaciar carrito",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base}}/carrito", "host": ["{{base}}"], "path": ["carrito"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Órdenes",
+      "item": [
+        {
+          "name": "Confirmar pedido",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mensaje\": \"Entregar después de las 18hs, dejar en portería.\"\n}"
+            },
+            "url": { "raw": "{{base}}/ordenes", "host": ["{{base}}"], "path": ["ordenes"] }
+          }
+        },
+        {
+          "name": "Historial de órdenes",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base}}/ordenes", "host": ["{{base}}"], "path": ["ordenes"] }
+          }
+        },
+        {
+          "name": "Detalle de una orden",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base}}/ordenes/1", "host": ["{{base}}"], "path": ["ordenes", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}

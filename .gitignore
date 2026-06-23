@@ -1,0 +1,19 @@
+# Backend (Maven / Spring Boot)
+backend/target/
+backend/run.log
+backend/run.err
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dev.log
+frontend/dev.err
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Sistema
+.DS_Store
